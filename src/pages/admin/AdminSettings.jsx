@@ -15,14 +15,15 @@ export default function AdminSettings() {
   };
 
   return (
-    <div className="space-y-6 max-w-lg mx-auto">
+    <div className="admin-page mx-auto max-w-2xl">
       <div>
-        <h1 className="text-2xl font-bold text-gray-800">Admin Settings</h1>
-        <p className="text-xs text-gray-500">Configure parameters for Veyora</p>
+        <p className="admin-kicker">System</p>
+        <h1 className="admin-title">Settings</h1>
+        <p className="admin-description">Configure the details that define your storefront.</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4 bg-white border border-gray-200 p-6 rounded">
-        <h3 className="font-semibold text-gray-800 text-sm uppercase">Store Settings</h3>
+      <form onSubmit={handleSubmit} className="admin-surface space-y-5 p-5 sm:p-7">
+        <h3 className="admin-kicker text-[#171714]">Store settings</h3>
         <Input
           label="Store Name"
           value={storeInfo.name}
@@ -47,7 +48,7 @@ export default function AdminSettings() {
           required
         />
 
-        <div className="flex justify-end pt-4 border-t">
+        <div className="flex justify-end border-t border-[#e4e2dc] pt-5">
           <Button type="submit">Save Settings</Button>
         </div>
       </form>

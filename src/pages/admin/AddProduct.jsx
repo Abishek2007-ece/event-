@@ -3,9 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import Input from '../../components/ui/Input';
 import Select from '../../components/ui/Select';
 import Button from '../../components/ui/Button';
+import { useAdminData } from '../../context/AdminDataContext';
 
 export default function AddProduct() {
   const navigate = useNavigate();
+  const { addProduct } = useAdminData();
   const [form, setForm] = useState({
     name: '',
     description: '',
@@ -17,39 +19,39 @@ export default function AddProduct() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    addProduct(form);
     navigate('/admin/products');
   };
 
   return (
-    <div className="space-y-6 max-w-lg mx-auto">
+    <div className="admin-page mx-auto max-w-2xl">
       <div>
-        <h1 className="text-2xl font-bold text-gray-800">Add Product</h1>
-        <p className="text-xs text-gray-500">Create a new catalog entry</p>
+        <p className="admin-kicker">Catalogue / Products</p>
+        <h1 className="admin-title">Add product</h1>
+        <p className="admin-description">Create a precise, well-presented entry for your collection.</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4 bg-white border border-gray-200 p-6 rounded">
+      <form onSubmit={handleSubmit} className="admin-surface space-y-5 p-5 sm:p-7">
         <Input
           label="Product Name"
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
           required
         />
-        <div className="flex flex-col gap-1">
-          <label className="text-xs font-medium text-gray-600">Description</label>
+        <div className="flex flex-col gap-2">
+          <label className="admin-label">Description</label>
           <textarea
             rows="3"
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
-            className="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-600"
+            className="w-full rounded-[4px] border border-[#d7d4cc] px-3 py-2.5 text-sm outline-none focus:border-[#9b8251] focus:ring-2 focus:ring-[#9b8251]/15"
           />
         </div>
         <Select
           label="Category"
           placeholder="Select Category"
           options={[
-            { label: 'Men', value: 'men' },
-            { label: 'Women', value: 'women' },
-            { label: 'Accessories', value: 'accessories' },
+            { label: 'Women', value: 'Women' }, { label: 'Men', value: 'Men' }, { label: 'Bags', value: 'Bags' }, { label: 'Shoes', value: 'Shoes' }, { label: 'Accessories', value: 'Accessories' }, { label: 'Jewellery', value: 'Jewellery' }, { label: 'Fragrance', value: 'Fragrance' }, { label: 'Home', value: 'Home' }, { label: 'Kids', value: 'Kids' },
           ]}
           value={form.category}
           onChange={(e) => setForm({ ...form, category: e.target.value })}
@@ -77,16 +79,16 @@ export default function AddProduct() {
         />
         
         {/* Simple File Input placeholder */}
-        <div className="flex flex-col gap-1">
-          <label className="text-xs font-medium text-gray-600">Product Image</label>
-          <input type="file" className="text-xs text-gray-500" />
+        <div className="flex flex-col gap-2">
+          <label className="admin-label">Product Image</label>
+          <input type="file" className="text-xs text-[#6d6a63]" />
         </div>
 
-        <div className="flex gap-2 justify-end pt-4">
+        <div className="flex justify-end gap-3 border-t border-[#e4e2dc] pt-5">
           <button
             type="button"
             onClick={() => navigate('/admin/products')}
-            className="text-xs border rounded px-4 py-2 hover:bg-gray-50"
+            className="admin-button-secondary"
           >
             Cancel
           </button>

@@ -7,15 +7,15 @@ export default function Input({
   ...props
 }) {
   return (
-    <div className="flex flex-col gap-1 w-full">
+    <div className="flex w-full flex-col gap-2">
       {label && (
-        <label htmlFor={id} className="text-xs font-medium text-gray-600">
+        <label htmlFor={id} className="admin-label">
           {label}
         </label>
       )}
       <input
         id={id}
-        className={`border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-600 ${className}`}
+        className={`admin-field ${className}`}
         {...props}
       />
     </div>

@@ -5,6 +5,37 @@
 body {
   margin: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  background-color: #f9fafb;
-  color: #111827;
+  background-color: #f7f6f2;
+  color: #171714;
+}
+
+:root {
+  --ink: #171714;
+  --muted: #6d6a63;
+  --canvas: #f7f6f2;
+  --paper: #fff;
+  --paper-alt: #f1f0ec;
+  --line: #e4e2dc;
+  --line-strong: #d7d4cc;
+  --gold: #9b8251;
+  --success: #315c45;
+}
+
+@layer components {
+  .admin-shell { @apply min-h-screen bg-[#f7f6f2] text-[#171714]; }
+  .admin-main { @apply flex-1 min-w-0; }
+  .admin-content { @apply mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10; }
+  .admin-page { @apply space-y-8; }
+  .admin-kicker { @apply text-[11px] font-semibold uppercase tracking-[0.13em] text-[#6d6a63]; }
+  .admin-title { font-family: Georgia, 'Times New Roman', serif; @apply mt-2 text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-[#171714] sm:text-[34px]; }
+  .admin-description { @apply mt-2 text-sm leading-6 text-[#6d6a63]; }
+  .admin-page-head { @apply flex flex-col gap-5 border-b border-[#d7d4cc] pb-6 sm:flex-row sm:items-end sm:justify-between; }
+  .admin-surface { @apply border border-[#e4e2dc] bg-white; border-radius: 6px; }
+  .admin-section-head { @apply flex items-start justify-between gap-4 px-5 pt-5 sm:px-6 sm:pt-6; }
+  .admin-section-title { font-family: Georgia, 'Times New Roman', serif; @apply text-xl font-medium leading-tight; }
+  .admin-button { @apply inline-flex h-10 items-center justify-center gap-2 rounded-[4px] bg-[#171714] px-[18px] text-[12px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#3c3a35] focus:outline-none focus:ring-2 focus:ring-[#9b8251]/40 disabled:cursor-not-allowed disabled:opacity-45; }
+  .admin-button-secondary { @apply inline-flex h-10 items-center justify-center gap-2 rounded-[4px] border border-[#d7d4cc] bg-white px-[18px] text-[12px] font-semibold uppercase tracking-[0.08em] text-[#171714] transition-colors hover:bg-[#f1f0ec] focus:outline-none focus:ring-2 focus:ring-[#9b8251]/40; }
+  .admin-field { @apply h-10 w-full rounded-[4px] border border-[#d7d4cc] bg-white px-3 text-sm text-[#171714] outline-none transition-colors placeholder:text-[#96928a] focus:border-[#9b8251] focus:ring-2 focus:ring-[#9b8251]/15; }
+  .admin-label { @apply text-[12px] font-semibold text-[#393832]; }
+  .admin-empty { @apply flex min-h-[230px] flex-col items-center justify-center border border-dashed border-[#d7d4cc] bg-[#f1f0ec]/50 px-6 text-center; border-radius: 6px; }
 }

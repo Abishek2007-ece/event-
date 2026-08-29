@@ -7,12 +7,13 @@ export default function EmptyState({
   className = '',
 }) {
   return (
-    <div className={`p-8 border border-gray-200 rounded bg-gray-50 text-center ${className}`}>
-      <p className="text-sm text-gray-500 mb-4">{message}</p>
+    <div className={`admin-empty ${className}`}>
+      <span className="mb-3 text-[11px] font-semibold uppercase tracking-[0.13em] text-[#9b8251]">Nothing to show</span>
+      <p className="mb-4 text-sm text-[#6d6a63]">{message}</p>
       {ctaText && onCtaClick && (
         <button
           onClick={onCtaClick}
-          className="text-xs text-blue-600 hover:underline font-medium"
+          className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#171714] underline underline-offset-4 hover:text-[#9b8251]"
         >
           {ctaText}
         </button>
